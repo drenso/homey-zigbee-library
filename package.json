@@ -4,7 +4,7 @@
   "description": "A collection of helpers for initializing zigbee Homey capabilities without all the boilerplate",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Drenso/homey-zigbee-library.git"
+    "url": "git+https://github.com/drenso/homey-zigbee-library.git"
   },
   "author": "Drenso <hallo@drenso.nl>",
   "contributors": [
