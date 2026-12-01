@@ -8,7 +8,7 @@ const LIFT_STATE_CAPABILITY = 'windowcoverings_state';
 
 export async function initLiftStateCapability(
   device: ZigbeeWindowCoveringsDevice,
-  { endpointId, invertSetting }: Partial<ArgumentOverrides> = {},
+  { endpointId, invertSetting, minInterval, maxInterval }: Partial<ArgumentOverrides> = {},
 ): Promise<void> {
   if (!device.hasCapability(LIFT_STATE_CAPABILITY)) {
     return;
@@ -29,6 +29,12 @@ export async function initLiftStateCapability(
     endpoint,
     set: set,
     setParser: () => ({}),
+    reportOpts: {
+      configureAttributeReporting: {
+        minInterval,
+        maxInterval,
+      },
+    },
   });
 
   device.log(`Initialised ${LIFT_STATE_CAPABILITY} capability`);

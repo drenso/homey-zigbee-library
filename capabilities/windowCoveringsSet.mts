@@ -20,6 +20,8 @@ export async function initLiftPercentageCapability(
     invertSetting,
     positionUpdatesAfterSetDebounceTime: debounceTime,
     readOnInit = true,
+    minInterval = 10,
+    maxInterval = 3600,
   }: Partial<ArgumentOverrides> = {},
 ): Promise<void> {
   if (!device.hasCapability(LIFT_PERCENTAGE_CAPABILITY)) {
@@ -63,8 +65,8 @@ export async function initLiftPercentageCapability(
     reportParser: reportParser,
     reportOpts: {
       configureAttributeReporting: {
-        minInterval: 10,
-        maxInterval: 3600,
+        minInterval: minInterval,
+        maxInterval: maxInterval,
         minChange: 1,
       },
     },

@@ -12,7 +12,14 @@ const TILT_PERCENTAGE_CAPABILITY = 'windowcoverings_tilt_set';
 export async function initTiltPercentageCapability(
   device: ZigbeeWindowCoveringsDevice,
   zclNode: ZCLNode,
-  { endpointId, invertPercentage = false, invertSetting, readOnInit = true }: Partial<ArgumentOverrides> = {},
+  {
+    endpointId,
+    invertPercentage = false,
+    invertSetting,
+    readOnInit = true,
+    minInterval = 10,
+    maxInterval = 3600,
+  }: Partial<ArgumentOverrides> = {},
 ): Promise<void> {
   if (!device.hasCapability(TILT_PERCENTAGE_CAPABILITY)) {
     return;
@@ -74,8 +81,8 @@ export async function initTiltPercentageCapability(
     reportParser: reportParser,
     reportOpts: {
       configureAttributeReporting: {
-        minInterval: 10,
-        maxInterval: 3600,
+        minInterval: minInterval,
+        maxInterval: maxInterval,
         minChange: 1,
       },
     },

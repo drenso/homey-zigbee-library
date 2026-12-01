@@ -52,4 +52,6 @@ export type ArgumentOverrides = {
   invertSetting?: string;
   positionUpdatesAfterSetDebounceTime?: number;
   readOnInit?: boolean;
+  minInterval?: number;
+  maxInterval?: number;
 };

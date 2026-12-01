@@ -1,6 +1,7 @@
 import zbClusters, { type ZCLNode } from 'zigbee-clusters';
 import type { ZigbeeFactorDevice } from '../lib/helper/deviceFactor.mjs';
 import initFactorImplementation from '../lib/helper/deviceFactor.mjs';
+import type { ReportingConfiguration } from '../lib/attributeDevice.mjs';
 
 type ArgumentOverrides<Postfix extends string> = {
   endpointId?: number;
@@ -8,7 +9,7 @@ type ArgumentOverrides<Postfix extends string> = {
   storePropertyPostfix?: Postfix;
   meterPowerCapability?: string;
   readOnInit?: boolean;
-};
+} & ReportingConfiguration;
 
 export default async function initMeteringDevice<Postfix extends string = ''>(
   device: ZigbeeFactorDevice<Postfix>,
@@ -17,6 +18,9 @@ export default async function initMeteringDevice<Postfix extends string = ''>(
     endpointId,
     noPowerFactorReporting,
     storePropertyPostfix,
+    minInterval,
+    maxInterval,
+    minChange,
     meterPowerCapability = 'meter_power',
     readOnInit = true,
   }: ArgumentOverrides<Postfix> = {},
@@ -33,7 +37,11 @@ export default async function initMeteringDevice<Postfix extends string = ''>(
       storePropertyPostfix,
       endpointId,
       noPowerFactorReporting,
-      undefined,
+      {
+        minMeasurementInterval: minInterval,
+        maxMeasurementInterval: maxInterval,
+        minMeasurementChange: minChange,
+      },
       undefined,
       undefined,
       undefined,

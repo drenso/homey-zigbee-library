@@ -8,6 +8,8 @@ type LockState = zigbeeClustersTypes.AttributesFromDefinition<DoorLockClusterAtt
 
 type ArgumentOverrides = DefaultConfiguration & {
   reportParser: (value: LockState) => unknown;
+  minInterval?: number;
+  maxInterval?: number;
 };
 
 export default async function initLockedDevice(
@@ -19,6 +21,8 @@ export default async function initLockedDevice(
     reportParser = (value: LockState): boolean => value == 'locked',
     endpointId,
     readOnInit,
+    minInterval,
+    maxInterval,
   }: Partial<ArgumentOverrides> = {},
 ): Promise<void> {
   const command = (value: boolean): string => (value ? 'lockDoor' : 'unlockDoor');
@@ -34,7 +38,7 @@ export default async function initLockedDevice(
     commandArgParser,
     'lockState',
     reportParser,
-    undefined,
+    { minInterval, maxInterval },
     endpointId,
     undefined,
     readOnInit,
